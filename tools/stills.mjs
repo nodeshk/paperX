@@ -1,8 +1,17 @@
 // Stills of a scene at given times, on one contact sheet.
 //   node tools/stills.mjs <film id> <style> <name> t1 t2 ...   ->  shots/<name>-<t>.jpg   ("story:<id>" also works)
 import { chromium } from 'playwright-core';
+import { mkdirSync } from 'node:fs';
 const [scene = 'little-mermaid', style = 'paper', name = 'still', ...times] = process.argv.slice(2);
-const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu'] });
+mkdirSync('shots', { recursive: true });
+const isMac = process.platform === 'darwin';
+const browser = await chromium.launch({
+  channel: 'chrome',
+  headless: true,
+  args: isMac
+    ? ['--use-angle=metal', '--enable-gpu']
+    : ['--no-sandbox', '--disable-dev-shm-usage'],
+});
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   const errs = [];

@@ -10,7 +10,14 @@ const [scene = 'little-mermaid', style = 'paper', width = tall ? '720' : '1280',
 const dir = `out/frames-${scene.replace(':', '-')}-${style}`;
 rmSync(dir, { recursive: true, force: true });
 mkdirSync(dir, { recursive: true });
-const browser = await chromium.launch({ channel: 'chrome', headless: true, args: ['--use-angle=metal', '--enable-gpu'] });
+const isMac = process.platform === 'darwin';
+const browser = await chromium.launch({
+  channel: 'chrome',
+  headless: true,
+  args: isMac
+    ? ['--use-angle=metal', '--enable-gpu']
+    : ['--no-sandbox', '--disable-dev-shm-usage'],
+});
 try {
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
   page.on('pageerror', (e) => console.log('[pageerror]', e.message));

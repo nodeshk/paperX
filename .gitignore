@@ -8,3 +8,5 @@ refs/**/*.png
 refs/*.png
 refs/whale-v1/
 .shot-tmp.mjs
+youtube_token.json
+client_secret*.json
