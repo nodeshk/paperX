@@ -2,7 +2,8 @@
 //   node tools/voice.mjs <film id>   ->  out/<id>-voice.wav, universe/films/<id>.voice.json, and (if `en` is on beats) out/<id>-en.srt
 // Captions are read by the narrator; a character's `say` lines use film.voices[who] (preset name, { tag }, or { voice, rate, pitch }).
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { createHash } from 'node:crypto';
+import { copyFileSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 
 const PRESETS = {
   narrator: { voice: 'zh-HK-HiuGaaiNeural', rate: '+5%', pitch: '+0Hz' },
@@ -37,6 +38,17 @@ function formatSrtTime(sec) {
   return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')},${String(ms).padStart(3, '0')}`;
 }
 
+function measureWav(wav) {
+  return Number(
+    execFileSync('ffprobe', [
+      '-v', 'error',
+      '-show_entries', 'format=duration',
+      '-of', 'default=noprint_wrappers=1:nokey=1',
+      wav,
+    ]).toString().trim()
+  );
+}
+
 const id = process.argv[2];
 if (!id) {
   console.error('usage: node tools/voice.mjs <film id>');
@@ -46,8 +58,10 @@ if (!id) {
 const { film } = await import(`../universe/films/${id}.mjs`);
 const narratorVoice = resolveVoice(film.voices?.narrator, PRESETS.narrator);
 const tmp = `out/voice-${id}`;
+const cacheDir = 'out/voice-cache';
 rmSync(tmp, { recursive: true, force: true });
 mkdirSync(tmp, { recursive: true });
+mkdirSync(cacheDir, { recursive: true });
 mkdirSync('out', { recursive: true });
 
 const lines = [];
@@ -77,22 +91,39 @@ lines.forEach((l, i) => {
   const mp3 = `${tmp}/${i}.mp3`;
   const wav = `${tmp}/${i}.wav`;
   const cleanText = l.text.replace(/[“”"]/g, '').trim();
-  execFileSync('edge-tts', [
-    '--voice', l.voice,
-    `--rate=${l.rate}`,
-    `--pitch=${l.pitch}`,
-    '--text', cleanText,
-    '--write-media', mp3,
-  ]);
-  execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', mp3, '-ar', '22050', '-ac', '1', wav]);
-  l.dur = Number(
-    execFileSync('ffprobe', [
-      '-v', 'error',
-      '-show_entries', 'format=duration',
-      '-of', 'default=noprint_wrappers=1:nokey=1',
-      wav,
-    ]).toString().trim()
-  );
+  const key = createHash('sha1').update(`${l.voice}|${l.rate}|${l.pitch}|${cleanText}|trim2`).digest('hex');
+  const cached = `${cacheDir}/${key}.wav`;
+
+  if (existsSync(cached)) {
+    copyFileSync(cached, wav);
+  } else {
+    for (let attempt = 1; ; attempt++) {
+      try {
+        execFileSync('edge-tts', [
+          '--voice', l.voice,
+          `--rate=${l.rate}`,
+          `--pitch=${l.pitch}`,
+          '--text', cleanText,
+          '--write-media', mp3,
+        ], { stdio: 'pipe' });
+        break;
+      } catch (err) {
+        if (attempt >= 4) throw err;
+        Atomics.wait(new Int32Array(new SharedArrayBuffer(4)), 0, 0, attempt * 1500);
+      }
+    }
+    execFileSync('ffmpeg', [
+      '-v', 'error', '-y', '-i', mp3,
+      '-af', 'silenceremove=start_periods=1:start_silence=0.03:start_threshold=-45dB,areverse,silenceremove=start_periods=1:start_silence=0.06:start_threshold=-45dB,areverse',
+      '-ar', '22050', '-ac', '1', wav,
+    ]);
+    const d = measureWav(wav);
+    if (!Number.isFinite(d) || d < 0.15) {
+      execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', mp3, '-ar', '22050', '-ac', '1', wav]);
+    }
+    copyFileSync(wav, cached);
+  }
+  l.dur = measureWav(wav);
   l.file = wav;
 });
 

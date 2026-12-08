@@ -1,0 +1,33 @@
+{
+  "id": "runaway-heir-long",
+  "title": "為逃婚女扮男裝，點知變咗王子情敵！",
+  "author": "格林童話 × 莎士比亞《第十二夜》改編",
+  "year": 2026,
+  "logline": "暴君國王喪妻後強娶親生女，公主剪髮女扮男裝潛入敵國做王子密探，點知冰霜女侯爵竟然愛上呢個男裝密探，引爆一場毒酒與真愛嘅生死反轉。",
+  "cast": [
+    { "actor": "robber-girl-g", "role": "女扮男裝密探「阿影」" },
+    { "actor": "princess-g", "role": "逃婚公主（真身）" },
+    { "actor": "prince-g", "role": "敵國冷酷王子" },
+    { "actor": "snow-queen-g", "role": "冰霜女侯爵" },
+    { "actor": "emperor-g", "role": "暴君老國王" }
+  ],
+  "places": [
+    { "set": "throne-hall", "use": "王宮大殿（逼婚與最終審判）" },
+    { "set": "snowy-harbour", "use": "冰封夜碼頭（逃亡出發）" },
+    { "set": "castle-gate-rain", "use": "暴雨敵國宮門（密探受命）" },
+    { "set": "ice-palace", "use": "冰霜宮殿（三角錯摸爆發）" },
+    { "set": "palace-terrace-night", "use": "月光露台（情敵對質與毒酒殺機）" }
+  ],
+  "outline": [
+    { "scene": 1, "what": "暴君強娶親生女，公主搶走母后金戒逃亡" },
+    { "scene": 2, "what": "寒夜碼頭，公主剪髮易容成男裝密探「阿影」" },
+    { "scene": 3, "what": "暴雨宮門，敵國王子派阿影代送情書，阿影卻暗生情愫" },
+    { "scene": 4, "what": "冰霜宮殿，女侯爵愛上男裝阿影並送上冰晶信物" },
+    { "scene": 5, "what": "月光露台，王子醋意大發之際暴君帶毒酒殺到" },
+    { "scene": 6, "what": "大殿對峙，公主現真身以金戒驗毒反殺暴君" }
+  ],
+  "cover": {
+    "film": "runaway-heir-long",
+    "t": 128
+  }
+}

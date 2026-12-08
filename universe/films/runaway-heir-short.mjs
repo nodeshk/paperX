@@ -1,0 +1,97 @@
+// 《親生老豆想強娶自己個女？公主女扮男裝變情敵！》9:16 精華版 (54秒)
+// 暗黑格林《千皮獸》 × 莎士比亞《第十二夜》
+export const film = {
+  id: 'runaway-heir-short',
+  title: '親生老豆想強娶自己個女？',
+  voices: {
+    narrator: 'narrator',
+    princess: 'female_young',
+    spy: 'female_young',
+    marchioness: 'female_old_villain',
+    prince: 'male_young',
+    king: 'male_old_villain',
+  },
+  scenes: [
+    {
+      place: 'throne-hall',
+      duration: 16.0,
+      grade: { color: '#241530', alpha: 0.22 },
+      title: { text: '老豆強娶親生女？', sub: '暗黑格林 × 第十二夜', at: [0.2, 3.0] },
+      camera: [[0, [1900, 1520], 0.85], [16.0, [1980, 1520], 0.90]],
+      cast: {
+        king: { actor: 'emperor-g', at: [1680, 1900], mood: { mouth: 'grin' } },
+        princess: { actor: 'princess-g', at: [2120, 1900], mood: { mouth: 'frown' } },
+      },
+      beats: [
+        { t: 0.3, caption: '親生老豆竟然想強娶自己個女？！', en: 'Her own father demanded to marry his daughter?!', for: 3.7 },
+        { t: 4.3, who: 'king', say: '你生得似你阿媽，今晚跟我拜堂！', en: 'You look just like your mother—marry me tonight!', for: 3.5 },
+        { t: 4.4, who: 'king', do: 'act', name: 'point', for: 1.8 },
+        { t: 8.1, who: 'princess', say: '黐線！我著男裝都唔嫁俾你！', en: "Insane! I'll vanish in disguise before marrying you!", for: 3.5 },
+        { t: 8.2, do: 'sparkle', at: 'princess', for: 2.8, steady: true, halo: 120, color: '#ffd25a' },
+        { t: 11.8, who: 'princess', do: 'go', to: [2520, 1900], dur: 2.8 },
+        { t: 11.9, caption: '公主偷走毒戒，易容逃去敵國。', en: 'Stealing the cursed ring, she fled in disguise.', for: 3.4 },
+      ],
+    },
+    {
+      place: 'castle-gate-rain',
+      duration: 11.5,
+      grade: { color: '#1b2238', alpha: 0.25 },
+      camera: [[0, [1900, 1440], 0.86], [11.5, [1900, 1460], 0.94]],
+      cast: {
+        spy: { actor: 'robber-girl-g', at: [1680, 1740], mood: { mouth: 'frown' } },
+        prince: { actor: 'prince-g', at: [2120, 1740], mood: { mouth: 'o' } },
+      },
+      beats: [
+        { t: 0.3, caption: '化身男裝密探，仲贏得敵國王子信任！', en: "Disguised as a boy spy, she won the rival prince's trust!", for: 4.3 },
+        { t: 4.9, who: 'prince', say: '阿影，幫我送情書俾女侯爵！', en: 'Shadow, deliver my love letter to the Marchioness!', for: 2.7 },
+        { t: 5.0, who: 'prince', do: 'act', name: 'reach', for: 1.6 },
+        { t: 7.9, who: 'spy', say: '我愛上咗王子，仲要幫佢追女？！', en: "I fell for him—and now I'm his wingman?!", for: 3.0 },
+        { t: 8.1, who: 'spy', do: 'mood', mouth: 'shy', for: 2.4 },
+      ],
+    },
+    {
+      place: 'ice-palace',
+      duration: 12.5,
+      grade: { color: '#1a2d4c', alpha: 0.22 },
+      camera: [[0, [1890, 1480], 0.86], [12.5, [1890, 1500], 0.94]],
+      cast: {
+        spy: { actor: 'robber-girl-g', at: [1620, 1820], mood: { mouth: 'shy' } },
+        marchioness: { actor: 'snow-queen-g', at: [2120, 1820], mood: { mouth: 'grin' } },
+      },
+      beats: [
+        { t: 0.3, caption: '點知情書一遞，三角戀即刻大暴走！', en: 'One letter later, the love triangle exploded!', for: 4.0 },
+        { t: 4.6, who: 'marchioness', say: '王子我唔要，我睇中你呢個靚仔！', en: "Forget the prince—it's you, cute spy, that I want!", for: 3.2 },
+        { t: 4.8, who: 'marchioness', do: 'go', to: [2010, 1820], dur: 1.8 },
+        { t: 8.0, do: 'sparkle', at: 'spy', for: 3.2, steady: true, halo: 130, color: '#9ee8ff' },
+        { t: 8.1, who: 'spy', say: '死火！我係女仔變咗王子情敵？！', en: "Oh no—I'm a girl! How am I his love rival?!", for: 3.8 },
+        { t: 8.3, who: 'spy', do: 'act', name: 'surprise', for: 1.8 },
+      ],
+    },
+    {
+      place: 'palace-terrace-night',
+      duration: 14.0,
+      items: { guestCushion: { hidden: true }, tinyBed: { hidden: true }, tinyPea: { hidden: true }, fwGold: { hidden: true }, fwMint: { hidden: true }, fwFinal: { hidden: true } },
+      grade: { color: '#1b1d38', alpha: 0.25 },
+      camera: [[0, [1900, 1500], 0.85], [14.0, [1940, 1500], 0.90]],
+      cast: {
+        spy: { actor: 'robber-girl-g', at: [1640, 1820], mood: { mouth: 'frown' } },
+        princess: { actor: 'princess-g', at: [1640, 1820], hidden: true, mood: { mouth: 'grin' } },
+        prince: { actor: 'prince-g', at: [1960, 1820], mood: { mouth: 'o' } },
+        king: { actor: 'emperor-g', at: [2280, 1820], hidden: true, mood: { mouth: 'grin' } },
+      },
+      beats: [
+        { t: 0.2, do: 'flash', for: 0.4, color: '#ffe9b8' },
+        { t: 0.2, do: 'shake', for: 0.7, amp: 18 },
+        { t: 0.2, who: 'king', do: 'appear', dur: 0.4 },
+        { t: 0.3, who: 'king', say: '衰女！呢杯毒酒你今日飲硬！', en: 'Wretched girl—drink this poison today!', for: 3.9 },
+        { t: 4.2, do: 'flash', for: 0.4, color: '#ffd25a' },
+        { t: 4.2, who: 'spy', do: 'vanish', dur: 0.3 },
+        { t: 4.3, who: 'princess', do: 'appear', dur: 0.4 },
+        { t: 4.5, who: 'princess', say: '金戒一試就變黑！你想毒死我？！', en: 'This ring exposes your deadly poison!', for: 3.4 },
+        { t: 8.0, do: 'sparkle', at: 'king', for: 4.2, steady: true, halo: 160, size: 1.5, color: '#b66bff' },
+        { t: 8.1, who: 'king', do: 'act', name: 'shiver', for: 2.5 },
+        { t: 8.2, caption: '佢點反殺暴君老豆？㩒入主頁睇完整版！', en: 'How did she crush her tyrant father? Watch the full story!', for: 5.2 },
+      ],
+    },
+  ],
+};

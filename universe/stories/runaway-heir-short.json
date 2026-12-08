@@ -1,0 +1,30 @@
+{
+  "id": "runaway-heir-short",
+  "title": "親生老豆想強娶自己個女？公主女扮男裝變情敵！",
+  "author": "格林童話 × 莎士比亞《第十二夜》改編",
+  "year": 2026,
+  "logline": "60秒睇爆暗黑格林×第十二夜：公主為逃避暴君老豆強娶，女扮男裝做敵國王子密探，點知變成情敵兼靠毒戒反殺！",
+  "cast": [
+    { "actor": "robber-girl-g", "role": "女扮男裝密探「阿影」" },
+    { "actor": "princess-g", "role": "逃婚公主（真身）" },
+    { "actor": "prince-g", "role": "敵國王子" },
+    { "actor": "snow-queen-g", "role": "冰霜女侯爵" },
+    { "actor": "emperor-g", "role": "暴君老國王" }
+  ],
+  "places": [
+    { "set": "throne-hall", "use": "王宮大殿" },
+    { "set": "castle-gate-rain", "use": "暴雨敵國宮門" },
+    { "set": "ice-palace", "use": "冰霜宮殿" },
+    { "set": "palace-terrace-night", "use": "月光露台" }
+  ],
+  "outline": [
+    { "scene": 1, "what": "暴君逼婚，公主偷戒易容逃亡" },
+    { "scene": 2, "what": "阿影幫王子追女卻動情" },
+    { "scene": 3, "what": "冰霜女侯爵反而愛上男裝阿影" },
+    { "scene": 4, "what": "暴君毒酒殺到，公主現真身驗毒反殺" }
+  ],
+  "cover": {
+    "film": "runaway-heir-short",
+    "t": 44
+  }
+}
