@@ -15,7 +15,7 @@ description: Self-bootstrapping autonomous pipeline for Hong Kong Cantonese dark
 
 1. **Ensure Forked Repository Exists:**
    - Check if `package.json` for `paperX` exists in the current directory.
-   - If not present, use the connected GitHub CLI (`gh repo fork limin112/paperX --clone=true --remote=true`) or GitHub tool to fork `https://github.com` to the user's GitHub account, clone it locally, and `cd paperX`.
+   - If not present, use the connected GitHub CLI (`gh repo fork limin112/paperX --clone=true --remote=true`) or GitHub tool to fork `https://github.com/limin112/paperX` to the user's GitHub account, clone it locally, and `cd paperX`.
    - If already in `paperX` but `origin` still points to `limin112/paperX`, run `gh repo fork limin112/paperX --remote=true` so pushes go to the user's fork.
 2. **Persist Skill Inside the Fork:**
    - Ensure `.agents/skills/hk-grimm-youtube/SKILL.md` is saved inside the repository so future sessions inherit it automatically.
@@ -26,15 +26,22 @@ description: Self-bootstrapping autonomous pipeline for Hong Kong Cantonese dark
 
 ## Phase 1: Daily 15:30 HKT Story Pitch & Selection
 
-1. **Check Google Drive Seeds & Past Episodes:**
+1. **YouTube Niche & Content Opportunity Research (`trend-opportunity-radar`) — MANDATORY GATE:**
+   - **Before generating any video ideas, titles, or scripts**, invoke `trend-opportunity-radar` (`lookup_skill("trend-opportunity-radar")` / `.agents/skills/trend-opportunity-radar/`) to research our niche on **YouTube** (`platform: youtube`, target audience: Hong Kong Cantonese viewers ages 20–40, niche: dark Brothers Grimm × Shakespeare *Twelfth Night* Cantonese stories / 廣東話暗黑童話・格林童話・粵語故事).
+   - Execute the skill's full evidence-backed workflow with artifacts saved under `trend-research/<YYYY-MM-DD>/` (never inside `.agents/skills/` or `~/.gemini/antigravity/skills/`):
+     - Collect 3-layer YouTube signals (`platform_baseline`, `category`, `subject_bridge`) using `tools/youtube_trend_collect.py` with `youtube_token.json` (`authorized_api`).
+     - Review signal semantics and counterexamples, and run the full pipeline (`normalize_signals.py`, `prepare_comment_review.py`, `calculate_evidence_index.py`, `audit_clusters.py`, `validate_profile_decisions.py`, `generate_profile_report.py`).
+   - Read the generated `trend-research/<YYYY-MM-DD>/trend-report.md` and `opportunities.json`. Use their **prioritized content angles worth testing** and **recurring audience questions** as the strict foundation for all 3 pitches, titles, and scripts.
+2. **Check Google Drive Seeds & Past Episodes:**
    - Use the **Google Drive tool** to check the user's story folder for any seed notes or topic requests.
    - Inspect `universe/stories/` in the repo to ensure no past plotlines are repeated.
-2. **Source Juicy Public-Domain Twists Online:**
-   - Search the internet for high-tension, dramatic public-domain story tropes—blending **dark Brothers Grimm fairy tales** (curses, poisoned bargains, betrayal, grim revenge) with the **mistaken identity, gender disguise, love triangles, and dramatic irony of Shakespeare's *Twelfth Night***.
-3. **Present 3 Pitches & Wait for Reply:**
-   - Present **3 numbered story pitches (1, 2, 3)** tailored for **Hong Kong Cantonese viewers (ages 20–40)**:
+3. **Source Juicy Public-Domain Twists Online:**
+   - Search the internet for high-tension, dramatic public-domain story tropes—blending **dark Brothers Grimm fairy tales** (curses, poisoned bargains, betrayal, grim revenge) with the **mistaken identity, gender disguise, love triangles, and dramatic irony of Shakespeare's *Twelfth Night***—aligned with the prioritized content angles and audience questions from `trend-report.md` and `opportunities.json`.
+4. **Present 3 Pitches & Wait for Reply:**
+   - Present **3 numbered story pitches (1, 2, 3)** tailored for **Hong Kong Cantonese viewers (ages 20–40)**, each explicitly mapped to a prioritized content angle and audience question from `trend-report.md` / `opportunities.json`:
      - Catchy Hong Kong Cantonese title (地道廣東話標題) + English subtitle
      - 2-sentence juicy hook
+     - Grounded content angle & audience question addressed (from `trend-report.md`)
      - Proposed cast mapping from `tools/paper/cast/`
    - Ask: *"Reply `1`, `2`, or `3` (or type a custom twist) to start autonomous rendering & YouTube upload."*
    - **Stop here and wait for the user's reply.**
@@ -65,6 +72,7 @@ description: Self-bootstrapping autonomous pipeline for Hong Kong Cantonese dark
 ## Phase 3: Write Dual Scripts, Cast, Verify & Render Both Videos
 
 1. **Write Dual HK Cantonese Scripts + English CC Translations:**
+   - **Research Grounding:** Strictly ground the Cantonese/English titles, the 3-second Short hook, narrative twists, and video synopsis in today's `trend-research/<YYYY-MM-DD>/trend-report.md` and `opportunities.json` prioritized content angles and recurring audience questions.
    - **Language Style:** Natural, colloquial **Hong Kong Cantonese (地道廣東話口語)** written in Traditional Chinese characters with authentic HK phrasing and rhythm (avoid stiff written Mandarin).
    - **Bilingual Pairing:** Generate a line-by-line **English translation** alongside every Cantonese spoken line for Closed Captions (CC).
    - **Two Tailored Versions:**

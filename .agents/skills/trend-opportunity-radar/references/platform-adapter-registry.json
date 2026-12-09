@@ -1,0 +1,281 @@
+{
+  "schema_version": "platform-adapter-registry-v0.2",
+  "contract_version": "platform-adapter-contract-v0.2",
+  "platforms": {
+    "x": {
+      "aliases": ["x", "twitter"],
+      "controlled_capture_preference": ["opencli", "dokobot"],
+      "metric_fields": ["likes", "comments", "shares", "bookmarks", "views"],
+      "research_scopes": {
+        "topic_research": "validated",
+        "account_research": "unsupported"
+      }
+    },
+    "xiaohongshu": {
+      "aliases": ["xiaohongshu", "xhs", "小红书"],
+      "controlled_capture_preference": ["opencli", "dokobot"],
+      "metric_fields": ["likes", "comments", "shares", "bookmarks"],
+      "research_scopes": {
+        "topic_research": "validated",
+        "account_research": "unsupported"
+      }
+    },
+    "youtube": {
+      "aliases": ["youtube", "yt", "油管"],
+      "controlled_capture_preference": ["opencli"],
+      "metric_fields": ["views", "likes", "comments"],
+      "research_scopes": {
+        "topic_research": "validated",
+        "account_research": "unsupported"
+      }
+    },
+    "tiktok": {
+      "aliases": ["tiktok", "tik tok", "国际抖音"],
+      "controlled_capture_preference": ["opencli", "dokobot"],
+      "metric_fields": ["views", "likes", "comments", "shares"],
+      "research_scopes": {
+        "topic_research": "pilot",
+        "account_research": "unsupported"
+      }
+    },
+    "reddit": {
+      "aliases": ["reddit"],
+      "controlled_capture_preference": ["reddit_research_mcp"],
+      "metric_fields": ["score", "comments", "upvote_ratio"],
+      "research_scopes": {
+        "topic_research": "validated",
+        "account_research": "unsupported"
+      }
+    },
+    "instagram": {
+      "aliases": ["instagram", "ins"],
+      "controlled_capture_preference": ["instagram_hashtag_browser_capture", "browser_readonly_capture"],
+      "metric_fields": ["views", "likes", "comments"],
+      "research_scopes": {
+        "topic_research": "validated",
+        "account_research": "pilot"
+      }
+    },
+    "facebook": {
+      "aliases": ["facebook", "fb", "脸书"],
+      "controlled_capture_preference": ["facebook_posts_browser_capture"],
+      "metric_fields": ["reactions", "comments", "shares", "views"],
+      "research_scopes": {
+        "topic_research": "pilot",
+        "account_research": "unsupported"
+      },
+      "release_gates": {
+        "topic_research": {
+          "zero_result_acceptance": "explicit_empty_twice_or_false_zero_protection",
+          "requires_live_explicit_empty": false,
+          "minimum_frozen_low_yield_probes": 2,
+          "require_query_identity_on_every_probe": true,
+          "require_no_false_verified_zero": true,
+          "require_semantic_exclusion_of_irrelevant_fallback": true
+        }
+      }
+    }
+  },
+  "adapters": {
+    "opencli": {
+      "source_mode": "controlled_capture",
+      "preflight_required": true,
+      "platforms": {
+        "x": {
+          "research_scopes": ["topic_research"],
+          "capability_key": "x",
+          "search_builder": "opencli_x_search_v1",
+          "detail_builder": "opencli_x_detail_v1",
+          "comment_builder": "embedded_in_detail",
+          "comment_sample_limit": 5,
+          "search_parser": "opencli_x_search_v1",
+          "detail_runner": "opencli",
+          "pagination": "bounded_result_set",
+          "terminal_evidence": ["success_empty_result", "adapter_error"],
+          "safety_stops": ["captcha", "rate_limit", "login_expired", "permission_prompt", "abnormal_redirect"]
+        },
+        "xiaohongshu": {
+          "research_scopes": ["topic_research"],
+          "capability_key": "xiaohongshu",
+          "search_builder": "opencli_xhs_search_v1",
+          "detail_builder": "opencli_xhs_detail_v1",
+          "comment_builder": "opencli_xhs_comments_v1",
+          "comment_sample_limit": 5,
+          "search_parser": "opencli_xhs_search_v1",
+          "detail_runner": "opencli",
+          "pagination": "bounded_result_set",
+          "terminal_evidence": ["success_empty_result", "adapter_error"],
+          "safety_stops": ["captcha", "rate_limit", "login_expired", "permission_prompt", "abnormal_redirect"]
+        },
+        "youtube": {
+          "research_scopes": ["topic_research"],
+          "capability_key": "youtube",
+          "search_builder": "opencli_youtube_search_v1",
+          "detail_builder": "opencli_youtube_detail_v1",
+          "comment_builder": "opencli_youtube_comments_v1",
+          "comment_sample_limit": 10,
+          "search_parser": "opencli_youtube_search_v1",
+          "detail_runner": "opencli",
+          "pagination": "bounded_result_set",
+          "terminal_evidence": ["success_empty_result", "adapter_error"],
+          "safety_stops": ["captcha", "rate_limit", "login_expired", "permission_prompt", "abnormal_redirect"]
+        },
+        "tiktok": {
+          "research_scopes": ["topic_research"],
+          "capability_key": "tiktok",
+          "search_builder": "opencli_tiktok_search_v1",
+          "detail_builder": null,
+          "search_parser": "opencli_tiktok_search_v1",
+          "detail_runner": null,
+          "pagination": "bounded_result_set",
+          "terminal_evidence": ["success_empty_result", "adapter_error"],
+          "safety_stops": ["captcha", "rate_limit", "login_expired", "permission_prompt", "abnormal_redirect"]
+        }
+      }
+    },
+    "reddit_research_mcp": {
+      "source_mode": "authorized_api",
+      "preflight_required": true,
+      "operation_allowlist": ["discover_subreddits", "search_subreddit", "fetch_posts"],
+      "operation_denylist": ["fetch_comments", "fetch_multiple", "create_feed", "list_feeds", "get_feed", "update_feed", "delete_feed"],
+      "platforms": {
+        "reddit": {
+          "research_scopes": ["topic_research"],
+          "capability_key": "reddit",
+          "search_builder": "reddit_mcp_search_plan_v1",
+          "detail_builder": "public_reddit_permalink_v1",
+          "search_parser": "reddit_mcp_posts_v1",
+          "detail_runner": "agent_public_web_read",
+          "pagination": "bounded_result_set_without_exhaustion_proof",
+          "terminal_evidence": ["success_empty_result", "adapter_error"],
+          "safety_stops": ["oauth_required", "rate_limit", "permission_denied", "service_unavailable", "schema_mismatch"]
+        }
+      }
+    },
+    "instagram_hashtag_browser_capture": {
+      "source_mode": "controlled_capture",
+      "preflight_required": true,
+      "operation_allowlist": ["read_hashtag_results", "read_canonical_post_links", "read_post_detail", "read_visible_comments"],
+      "operation_denylist": ["read_account_search_as_topic", "read_personalized_explore_feed", "follow_account", "unfollow_account", "like_post", "unlike_post", "comment_post", "save_post", "unsave_post", "publish_post", "read_followers", "read_following"],
+      "platforms": {
+        "instagram": {
+          "research_scopes": ["topic_research"],
+          "capability_key": "instagram",
+          "search_builder": "instagram_hashtag_capture_v1",
+          "detail_builder": "instagram_hashtag_capture_v1",
+          "comment_builder": "embedded_visible_comments",
+          "comment_sample_limit": 5,
+          "search_parser": "instagram_hashtag_capture_v1",
+          "detail_runner": "browser_control",
+          "pagination": "bounded_ranked_hashtag_results",
+          "terminal_evidence": ["bounded_hashtag_result_limit_reached", "visible_hashtag_results_exhausted", "success_empty_result", "adapter_error"],
+          "safety_stops": ["captcha", "rate_limit", "login_expired", "permission_prompt", "abnormal_redirect", "content_mismatch"]
+        }
+      }
+    },
+    "browser_readonly_capture": {
+      "source_mode": "controlled_capture",
+      "preflight_required": true,
+      "operation_allowlist": ["read_profile", "read_recent_posts", "read_post_detail", "read_visible_comments"],
+      "operation_denylist": ["follow_account", "unfollow_account", "like_post", "unlike_post", "comment_post", "save_post", "unsave_post", "publish_post", "read_followers", "read_following"],
+      "platforms": {
+        "instagram": {
+          "research_scopes": ["account_research"],
+          "capability_key": "instagram",
+          "search_builder": "instagram_account_capture_v1",
+          "detail_builder": "instagram_account_capture_v1",
+          "comment_builder": "embedded_visible_comments",
+          "comment_sample_limit": 5,
+          "search_parser": "instagram_account_capture_v1",
+          "detail_runner": "browser_control",
+          "pagination": "bounded_recent_profile_grid",
+          "terminal_evidence": ["profile_grid_limit_reached", "visible_recent_posts_exhausted", "success_empty_result", "adapter_error"],
+          "safety_stops": ["captcha", "rate_limit", "login_expired", "private_account", "account_not_found", "permission_prompt", "abnormal_redirect", "content_mismatch"]
+        }
+      }
+    },
+    "facebook_posts_browser_capture": {
+      "source_mode": "controlled_capture",
+      "preflight_required": true,
+      "operation_allowlist": ["read_posts_search_results", "read_canonical_public_post_links", "read_public_post_detail", "read_visible_comments", "expand_exact_detail_comments_once"],
+      "operation_denylist": ["read_home_feed_as_topic", "read_friends", "read_notifications", "read_private_groups", "read_marketplace", "join_group", "add_friend", "follow_account", "like_post", "react_to_post", "comment_post", "share_post", "publish_post"],
+      "platforms": {
+        "facebook": {
+          "research_scopes": ["topic_research"],
+          "capability_key": "facebook",
+          "research_surface": "facebook_posts_search",
+          "search_builder": "facebook_posts_capture_v1",
+          "search_runner": "run_facebook_opencli_capture.py",
+          "detail_builder": "facebook_posts_capture_v1",
+          "comment_builder": "embedded_visible_comments",
+          "comment_sample_limit": 5,
+          "comment_runner": "run_facebook_opencli_capture.py",
+          "search_parser": "facebook_posts_capture_v1",
+          "detail_runner": "run_facebook_opencli_capture.py",
+          "alternate_record_runner": "run_facebook_topic_capture.py",
+          "pagination": "bounded_personalized_posts_results",
+          "terminal_evidence": ["bounded_posts_result_limit_reached", "visible_posts_results_exhausted", "success_empty_result", "adapter_error"],
+          "safety_stops": ["captcha", "rate_limit", "login_expired", "permission_prompt", "abnormal_redirect", "content_mismatch", "private_content"]
+        }
+      }
+    },
+    "dokobot": {
+      "source_mode": "controlled_capture",
+      "preflight_required": true,
+      "platforms": {
+        "x": {
+          "research_scopes": ["topic_research"],
+          "capability_key": null,
+          "search_builder": "dokobot_read_search_v1",
+          "detail_builder": "dokobot_read_detail_v1",
+          "search_parser": "dokobot_x_search_v1",
+          "detail_runner": "dokobot",
+          "pagination": "session_continuation",
+          "terminal_evidence": ["explicit_platform_end", "zero_results", "no_more_results"],
+          "safety_stops": ["captcha", "rate_limit", "login_expired", "permission_prompt", "abnormal_redirect"]
+        },
+        "xiaohongshu": {
+          "research_scopes": ["topic_research"],
+          "capability_key": null,
+          "search_builder": "dokobot_read_search_v1",
+          "detail_builder": "dokobot_read_detail_v1",
+          "search_parser": null,
+          "detail_runner": "dokobot",
+          "pagination": "session_continuation",
+          "terminal_evidence": ["explicit_platform_end", "zero_results", "no_more_results"],
+          "safety_stops": ["captcha", "rate_limit", "login_expired", "permission_prompt", "abnormal_redirect"]
+        },
+        "tiktok": {
+          "research_scopes": ["topic_research"],
+          "capability_key": null,
+          "search_builder": null,
+          "detail_builder": "dokobot_tiktok_detail_v1",
+          "comment_builder": "embedded_visible_comments",
+          "comment_sample_limit": 5,
+          "search_parser": null,
+          "detail_runner": "dokobot",
+          "pagination": "bounded_detail_page",
+          "terminal_evidence": ["detail_identity_verified", "visible_comments_exhausted", "adapter_error"],
+          "safety_stops": ["captcha", "rate_limit", "login_expired", "permission_prompt", "abnormal_redirect", "content_mismatch"]
+        }
+      }
+    },
+    "structured_import": {
+      "source_mode": "customer_export",
+      "preflight_required": false,
+      "platforms": {
+        "*": {
+          "research_scopes": ["topic_research", "account_research"],
+          "capability_key": null,
+          "search_builder": null,
+          "detail_builder": null,
+          "search_parser": "normalized_import_v1",
+          "detail_runner": null,
+          "pagination": "provided_dataset",
+          "terminal_evidence": ["file_exhausted"],
+          "safety_stops": ["invalid_schema", "unreadable_source"]
+        }
+      }
+    }
+  }
+}
