@@ -303,28 +303,61 @@ function compileScene(scene, set, puppets, first = false) {
     const vg = g.createRadialGradient(W / 2, H / 2, H * 0.45, W / 2, H / 2, Math.max(W, H) * 0.75);
     vg.addColorStop(0, 'rgba(20,14,8,0)'); vg.addColorStop(1, 'rgba(20,14,8,0.34)');
     g.fillStyle = vg; g.fillRect(0, 0, W, H);
+    const isTall = H > W;
     if (scene.title) {
       const [t0, t1] = scene.title.at ?? [0.5, 3.6], f = Math.min(span(t, t0, t0 + 0.8), 1 - span(t, t1 - 0.8, t1));
       if (f > 0) {
-        g.globalAlpha = f; g.textAlign = 'center'; g.fillStyle = '#fffaf0'; g.shadowColor = 'rgba(20,20,30,0.6)'; g.shadowBlur = 26 * k;
-        g.font = `600 ${118 * k}px "Songti SC","STSong",serif`; g.fillText(scene.title.text, W / 2, H * 0.44);
-        if (scene.title.sub) { g.font = `400 ${34 * k}px "Songti SC","STSong",serif`; g.fillText(scene.title.sub, W / 2, H * 0.44 + 72 * k); }
+        const ty = H * (isTall ? 0.34 : 0.34);
+        const titleSize = Math.round((isTall ? 132 : 114) * k);
+        const subSize = Math.round((isTall ? 44 : 36) * k);
+        g.globalAlpha = f * 0.52;
+        const scrim = g.createRadialGradient(W / 2, ty + 14 * k, 20 * k, W / 2, ty + 14 * k, W * (isTall ? 0.56 : 0.42));
+        scrim.addColorStop(0, 'rgba(10,8,14,0.88)');
+        scrim.addColorStop(1, 'rgba(10,8,14,0)');
+        g.fillStyle = scrim; g.fillRect(0, 0, W, H);
+        g.globalAlpha = f; g.textAlign = 'center'; g.fillStyle = '#fffaf0';
+        g.strokeStyle = 'rgba(16,12,18,0.85)'; g.lineWidth = Math.max(2, 6 * k); g.lineJoin = 'round';
+        g.shadowColor = 'rgba(10,8,16,0.85)'; g.shadowBlur = 24 * k;
+        g.font = `700 ${titleSize}px "Noto Serif CJK HK","Noto Sans CJK HK","Songti SC","STSong",serif`;
+        g.strokeText(scene.title.text, W / 2, ty); g.fillText(scene.title.text, W / 2, ty);
+        if (scene.title.sub) {
+          g.lineWidth = Math.max(1.5, 4 * k);
+          g.font = `600 ${subSize}px "Noto Sans CJK HK","Noto Serif CJK HK","Songti SC","STSong",sans-serif`;
+          g.strokeText(scene.title.sub, W / 2, ty + (isTall ? 78 : 72) * k);
+          g.fillText(scene.title.sub, W / 2, ty + (isTall ? 78 : 72) * k);
+        }
         g.shadowBlur = 0; g.globalAlpha = 1;
       }
     }
-    // words: a strip of paper at the bottom
+    // words: a strip of paper at the bottom (lifted into the mobile Shorts center safe zone on 9:16)
     const line = [...beats].reverse().find((b) => (b.caption || b.say) && t >= b.t && t < b.t + (b.for ?? Math.max(2.4, (b.caption ?? b.say).length * 0.24)));
     if (line) {
       const text = line.caption ?? line.say, dur = line.for ?? Math.max(2.4, text.length * 0.24), f = envelope(t, line.t, dur, 0.25);
-      g.font = `500 ${42 * k}px "Songti SC","STSong",serif`; g.textAlign = 'center';
-      const maxW = W * 0.8, rows = []; let row = '';
+      const fontPx = Math.round((isTall ? 72 : 44) * k);
+      g.font = `${isTall ? 700 : 600} ${fontPx}px "Noto Sans CJK HK","Noto Serif CJK HK","Songti SC","STSong",sans-serif`;
+      g.textAlign = 'center';
+      const maxW = W * (isTall ? 0.78 : 0.8), rows = []; let row = '';
       for (const ch of text) { if (g.measureText(row + ch).width > maxW) { rows.push(row); row = ch; } else row += ch; }
       rows.push(row);
-      const lh = 60 * k, bw = Math.max(...rows.map((r) => g.measureText(r).width)) + 80 * k, bh = rows.length * lh + 34 * k, bx = (W - bw) / 2, by = H - bh - 54 * k;
-      g.globalAlpha = f * 0.93; g.fillStyle = PAPER; g.shadowColor = 'rgba(30,20,10,0.35)'; g.shadowBlur = 18 * k; g.shadowOffsetY = 6 * k;
-      g.beginPath(); g.roundRect(bx, by, bw, bh, 18 * k); g.fill();
-      g.shadowBlur = 0; g.shadowOffsetY = 0; g.globalAlpha = f; g.fillStyle = '#3b2c22';
-      rows.forEach((r, i) => g.fillText(r, W / 2, by + 17 * k + lh * (i + 0.72)));
+      const lh = (isTall ? 94 : 62) * k;
+      const padX = (isTall ? 68 : 80) * k;
+      const padY = (isTall ? 38 : 34) * k;
+      const bw = Math.max(...rows.map((r) => g.measureText(r).width)) + padX;
+      const bh = rows.length * lh + padY;
+      const bx = (W - bw) / 2;
+      const by = isTall ? Math.round(H * 0.56 - bh / 2) : H - bh - 54 * k;
+      g.globalAlpha = f * (isTall ? 0.9 : 0.94);
+      g.fillStyle = isTall ? '#17121b' : PAPER;
+      g.shadowColor = 'rgba(10,8,14,0.45)'; g.shadowBlur = 22 * k; g.shadowOffsetY = 6 * k;
+      g.beginPath(); g.roundRect(bx, by, bw, bh, (isTall ? 24 : 18) * k); g.fill();
+      if (isTall) {
+        g.shadowBlur = 0; g.shadowOffsetY = 0;
+        g.strokeStyle = 'rgba(218,178,102,0.72)'; g.lineWidth = Math.max(2, 3.5 * k);
+        g.stroke();
+      }
+      g.shadowBlur = 0; g.shadowOffsetY = 0; g.globalAlpha = f;
+      g.fillStyle = isTall ? '#fff7e6' : '#3b2c22';
+      rows.forEach((r, i) => g.fillText(r, W / 2, by + (padY / 2) + lh * (i + 0.72)));
       g.globalAlpha = 1;
     }
     // a breath of paper between scenes

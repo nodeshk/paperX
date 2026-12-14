@@ -85,11 +85,12 @@ description: Self-bootstrapping autonomous pipeline for Hong Kong Cantonese dark
 
 3. **Generate Multi-Character Voiceovers & Visually Self-Verify:**
    - Run `node tools/voice.mjs <story-id>-long` and `node tools/voice.mjs <story-id>-short`.
-   - Run `node tools/stills.mjs` across key timestamps for both versions and inspect the rendered still images yourself to ensure clean composition, no overlapping sprites, and proper framing. Fix any staging bugs automatically before rendering.
+   - Run `node tools/stills.mjs` across key timestamps for both versions and inspect the rendered still images yourself to ensure clean composition, no overlapping sprites, proper 9:16 Shorts safe-zone subtitle framing (~74% height), and dark-mood expression alignment (never let villains smile cheerfully during dark/menacing scenes). Fix any staging bugs automatically before rendering.
 
-4. **Render Dual MP4s & Build Synced English `.srt` Files:**
+4. **Render Dual MP4s, Custom 16:9 Thumbnail & Synced English `.srt` Files:**
    - Render Long (16:9): `node tools/film.mjs story:<story-id>-long gouache 1920`
    - Render Short/Reel (9:16): `node tools/film.mjs story:<story-id>-short gouache 1080 --ratio 9:16`
+   - Generate a high-contrast 1280×720 custom thumbnail for the 16:9 Long video using `python3 tools/make_thumbnail.py --video out/<story-id>-long-gouache.mp4 --timestamp <dramatic_sec> --top "<top_hk_hook>" --bottom "<bottom_hk_hook>" --output out/<story-id>-long-thumb.jpg`, and visually inspect it before upload.
    - Using the exact `.wav` durations produced by `tools/voice.mjs`, generate time-synced English Closed Caption files: `out/<story-id>-long-en.srt` and `out/<story-id>-short-en.srt`.
 
 ---
@@ -98,14 +99,14 @@ description: Self-bootstrapping autonomous pipeline for Hong Kong Cantonese dark
 
 1. **Sync Credentials & Backup to Google Drive:**
    - Download `youtube_token.json` from the user's **Google Drive** folder (`Grimm_Story_Drafts/`, ID: `1fapG2P6G_5XsQD2Yt2s6gV-czPlsatrR`) if not already present locally (ensure `youtube_token.json` and `out/*.mp4` are in `.gitignore`).
-   - Upload both `.mp4` videos, both `-en.srt` caption files, and the bilingual script document back into the user's **Google Drive** folder (`Grimm_Story_Drafts/`, ID: `1fapG2P6G_5XsQD2Yt2s6gV-czPlsatrR`) via the Google Drive tool.
+   - Upload both `.mp4` videos, the custom `-long-thumb.jpg`, both `-en.srt` caption files, and the bilingual script document back into the user's **Google Drive** folder (`Grimm_Story_Drafts/`, ID: `1fapG2P6G_5XsQD2Yt2s6gV-czPlsatrR`) via the Google Drive tool.
 
 2. **Auto-Publish Both Videos to YouTube (Using Built-in Channel Watermark):**
    - **Channel Lock (MANDATORY):** Before uploading, verify via YouTube Data API (`channels.list(part="snippet", mine=True)`) that `youtube_token.json` authenticates strictly to **`詭頁` (`@grimmpage`, Channel ID: `UCnW_plgD5sX_QHu4f4uhlCw`)**. Abort immediately if the channel ID does not match—NEVER upload to any other channel.
    - Rely on the channel's built-in YouTube Studio Branding Watermark (do not burn a duplicate watermark via `ffmpeg`).
-   - Authenticate via the YouTube tool or Python `google-api-python-client` (`youtube_token.json`) and upload both videos:
-     - **Long Video (`16:9`):** Catchy Hong Kong Cantonese title + English title, engaging story synopsis, hashtags (`#廣東話故事 #暗黑童話 #Grimm #TwelfthNight #粵語配音`), and attach `out/<story-id>-long-en.srt` as the official **English (`en`)** Closed Caption track.
-     - **Short/Reel Video (`9:16`):** Hook-driven Cantonese/English title with `#Shorts`, link to the full story in the description, and attach `out/<story-id>-short-en.srt` as the **English (`en`)** Closed Caption track.
+   - Authenticate via `tools/youtube_upload.py` (`youtube_token.json`) and upload both videos:
+     - **Long Video (`16:9`):** Punchy Hong Kong Cantonese title (≤32 chars, avoiding sensitive/taboo phrasing that triggers reach throttling), engaging story synopsis, hashtags (`#廣東話故事 #暗黑童話 #Grimm #TwelfthNight #粵語配音 #詭頁`), attach `out/<story-id>-long-en.srt` as the official **English (`en`)** Closed Caption track, and attach `out/<story-id>-long-thumb.jpg` via `--thumbnail`.
+     - **Short/Reel Video (`9:16`):** Hook-driven Cantonese title with `#Shorts` (≤30 chars, Shorts-feed safe), link to the full story in the description (plus remind the user to link the 16:9 video in YouTube Studio's **Related video** field), and attach `out/<story-id>-short-en.srt` as the **English (`en`)** Closed Caption track.
 
 3. **Commit & Push to GitHub Fork:**
    - `git add`, `git commit`, and `git push` the new story files (`universe/`), updated `tools/voice.mjs`, and `.agents/skills/hk-grimm-youtube/SKILL.md` to the user's GitHub fork.
