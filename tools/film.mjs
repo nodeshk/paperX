@@ -57,7 +57,7 @@ try {
   console.log(`${n} frames (${rendered} rendered, ${skipped} skipped) in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 } finally { await browser.close(); }
 const out = `out/${scene.replace('story:', '')}-${style}${tall ? '-tall' : ''}.mp4`;
-execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', fps, '-i', `${dir}/%05d.jpg`, '-c:v', 'libx264', '-preset', 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
+execFileSync('ffmpeg', ['-v', 'error', '-y', '-framerate', fps, '-i', `${dir}/%05d.jpg`, '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '19', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', out]);
 rmSync(dir, { recursive: true, force: true });
 // a voiced film gets its narration track
 const voice = `out/${scene.replace('story:', '')}-voice.wav`;

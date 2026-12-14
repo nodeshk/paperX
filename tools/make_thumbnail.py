@@ -67,6 +67,7 @@ def build_thumbnail(
     headline_bottom: str,
     badge: str = "詭頁 · 暗黑格林×第十二夜",
     crop_bottom_pct: float = 0.14,
+    layout: str = "top",
 ) -> Image.Image:
     W, H = 1280, 720
     # Crop out any burnt-in bottom subtitle pill before fitting to 1280x720
@@ -76,50 +77,44 @@ def build_thumbnail(
     # Dark dramatic mood grading (deeper shadows, slightly higher contrast & saturation)
     img = ImageEnhance.Contrast(img).enhance(1.22)
     img = ImageEnhance.Color(img).enhance(1.12)
-    img = ImageEnhance.Brightness(img).enhance(0.84)
+    img = ImageEnhance.Brightness(img).enhance(0.86)
     img = img.convert("RGBA")
 
-    # Vignette + rich dark scrim on bottom & left so headlines pop even on tiny mobile cards
+    # Vignette + rich dark scrim where the headline sits so text pops even on tiny mobile cards
     overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     odraw = ImageDraw.Draw(overlay)
     for y in range(H):
         t = y / H
-        # Stronger bottom scrim (for 2-line Cantonese hook) + subtle top bar
-        bottom_alpha = int(225 * max(0.0, (t - 0.36) / 0.64) ** 1.45)
-        top_alpha = int(145 * max(0.0, (0.24 - t) / 0.24) ** 1.5)
-        alpha = min(235, max(bottom_alpha, top_alpha))
+        if layout == "top":
+            top_alpha = int(218 * max(0.0, (0.58 - t) / 0.58) ** 1.35)
+            bottom_alpha = int(120 * max(0.0, (t - 0.72) / 0.28) ** 1.5)
+        else:
+            bottom_alpha = int(225 * max(0.0, (t - 0.36) / 0.64) ** 1.45)
+            top_alpha = int(145 * max(0.0, (0.24 - t) / 0.24) ** 1.5)
+        alpha = min(232, max(bottom_alpha, top_alpha))
         if alpha > 0:
             odraw.line([(0, y), (W, y)], fill=(12, 8, 16, alpha))
 
-    # Left dark gradient for dramatic framing
-    left_overlay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    ldraw = ImageDraw.Draw(left_overlay)
-    for x in range(int(W * 0.58)):
-        a = int(115 * (1.0 - x / (W * 0.58)) ** 1.6)
-        ldraw.line([(x, 0), (x, H)], fill=(10, 6, 14, a))
-
     img = Image.alpha_composite(img, overlay)
-    img = Image.alpha_composite(img, left_overlay)
 
     # Subtle crimson/gold storybook border frame
     draw = ImageDraw.Draw(img)
-    draw.rectangle([16, 16, W - 16, H - 16], outline=(218, 172, 92, 165), width=4)
+    draw.rectangle([16, 16, W - 16, H - 16], outline=(218, 172, 92, 175), width=4)
 
     # Top-left series badge
     if badge:
-        f_badge = load_font(FONT_SANS_BOLD, 34)
+        f_badge = load_font(FONT_SANS_BOLD, 32)
         bbox = draw.textbbox((0, 0), badge, font=f_badge)
-        bw = (bbox[2] - bbox[0]) + 40
-        bh = (bbox[3] - bbox[1]) + 22
-        bx, by = 48, 42
-        draw.rounded_rectangle([bx, by, bx + bw, by + bh], radius=12, fill=(148, 22, 34, 235), outline=(245, 206, 128, 220), width=3)
-        draw.text((bx + 20, by + 7), badge, font=f_badge, fill=(255, 248, 232, 255))
+        bw = (bbox[2] - bbox[0]) + 36
+        bh = (bbox[3] - bbox[1]) + 20
+        bx, by = 44, 36
+        draw.rounded_rectangle([bx, by, bx + bw, by + bh], radius=12, fill=(148, 22, 34, 238), outline=(245, 206, 128, 225), width=3)
+        draw.text((bx + 18, by + 6), badge, font=f_badge, fill=(255, 248, 232, 255))
 
     # Helper to draw bold outlined text with drop shadow
     def draw_headline(text: str, y_pos: int, size: int, fill_rgba, stroke_rgba=(12, 8, 14, 255)):
         nonlocal img, draw
         font = load_font(FONT_SANS_BOLD, size)
-        # Shrink slightly if wider than safe width
         while size > 56:
             bb = draw.textbbox((0, 0), text, font=font, stroke_width=8)
             if (bb[2] - bb[0]) <= W - 110:
@@ -130,7 +125,6 @@ def build_thumbnail(
         tw = bb[2] - bb[0]
         x_pos = (W - tw) // 2
 
-        # Soft shadow layer
         shadow = Image.new("RGBA", (W, H), (0, 0, 0, 0))
         sdraw = ImageDraw.Draw(shadow)
         sdraw.text((x_pos + 6, y_pos + 8), text, font=font, fill=(0, 0, 0, 220), stroke_width=10, stroke_fill=(0, 0, 0, 220))
@@ -139,10 +133,16 @@ def build_thumbnail(
         draw = ImageDraw.Draw(img)
         draw.text((x_pos, y_pos), text, font=font, fill=fill_rgba, stroke_width=8, stroke_fill=stroke_rgba)
 
-    if headline_top:
-        draw_headline(headline_top, 434, 98, (255, 250, 238, 255))
-    if headline_bottom:
-        draw_headline(headline_bottom, 548, 102, (255, 208, 72, 255))
+    if layout == "top":
+        if headline_top:
+            draw_headline(headline_top, 114, 96, (255, 250, 238, 255))
+        if headline_bottom:
+            draw_headline(headline_bottom, 226, 102, (255, 208, 72, 255))
+    else:
+        if headline_top:
+            draw_headline(headline_top, 434, 98, (255, 250, 238, 255))
+        if headline_bottom:
+            draw_headline(headline_bottom, 548, 102, (255, 208, 72, 255))
 
     return img.convert("RGB")
 
@@ -157,6 +157,7 @@ def main():
     parser.add_argument("--bottom", required=True, help="Bottom accent headline line (4-9 chars recommended)")
     parser.add_argument("--badge", default="詭頁 · 暗黑格林×第十二夜", help="Top-left series badge text")
     parser.add_argument("--crop-bottom", type=float, default=0.14, help="Fraction of bottom frame to crop (removes subtitle pill)")
+    parser.add_argument("--layout", choices=["top", "bottom"], default="top", help="Headline placement ('top' keeps puppets unobstructed)")
     parser.add_argument("--output", required=True, help="Output JPEG path (1280x720)")
     args = parser.parse_args()
 
@@ -171,6 +172,7 @@ def main():
         headline_bottom=args.bottom,
         badge=args.badge,
         crop_bottom_pct=args.crop_bottom,
+        layout=args.layout,
     )
     os.makedirs(os.path.dirname(os.path.abspath(args.output)), exist_ok=True)
     thumb.save(args.output, format="JPEG", quality=92, optimize=True)

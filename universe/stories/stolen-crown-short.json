@@ -1,0 +1,29 @@
+{
+  "id": "stolen-crown-short",
+  "title": "丫鬟偷身份做王妃！假王妃親口判自己死罪",
+  "author": "格林童話《牧鵝姑娘》 × 莎士比亞《第十二夜》改編",
+  "year": 2026,
+  "logline": "52秒睇爆暗黑格林×第十二夜：黑心丫鬟偷走公主身份兼逼立禁忌毒誓，點知真公主鑽壁爐漏洞反殺，令佢當眾親口判自己入寒塔！",
+  "cast": [
+    { "actor": "princess-g", "role": "真公主" },
+    { "actor": "snow-queen-g", "role": "黑心丫鬟（假王妃）" },
+    { "actor": "prince-g", "role": "王子" },
+    { "actor": "emperor-g", "role": "精明老國王" }
+  ],
+  "places": [
+    { "set": "snowy-harbour", "use": "冰封夜碼頭（偷身份逼立毒誓）" },
+    { "set": "castle-gate-rain", "use": "暴雨宮門（頂包入宮）" },
+    { "set": "fireplace", "use": "深夜鐵壁爐（鑽毒誓漏洞破局）" },
+    { "set": "throne-hall", "use": "王宮大殿（親口判罪反殺）" }
+  ],
+  "outline": [
+    { "scene": 1, "what": "雪夜碼頭丫鬟奪戒逼立不可對活人講真話的毒誓" },
+    { "scene": 2, "what": "暴雨宮門丫鬟頂包嫁王子，真公主慘變打雜" },
+    { "scene": 3, "what": "深夜鐵壁爐真公主向死物訴苦，老國王偷聽到全部真相" },
+    { "scene": 4, "what": "大殿對質，假王妃親口定重刑後當場穿煲反殺" }
+  ],
+  "cover": {
+    "film": "stolen-crown-short",
+    "t": 36
+  }
+}
