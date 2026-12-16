@@ -1,0 +1,27 @@
+{
+  "id": "red-shoes-short",
+  "title": "暗黑紅舞鞋反殺！臉盲王子錯認阿哥，太后親著詛咒鞋",
+  "author": "暗黑童話《紅舞鞋》 × 莎士比亞《第十二夜》改編",
+  "year": 2026,
+  "logline": "55秒睇爆暗黑紅舞鞋×第十二夜：太后落咒送紅舞鞋想整死庶女，點知被雙生兄妹易容調包，臉盲王子認錯阿哥，太后仲親腳踩入詛咒鞋跳足三日！",
+  "cast": [
+    { "actor": "paper-dancer-g", "role": "機智庶女" },
+    { "actor": "old-queen-g", "role": "冷血太后" },
+    { "actor": "prince-g", "role": "臉盲王子" },
+    { "actor": "tin-soldier-g", "role": "雙生阿哥" }
+  ],
+  "places": [
+    { "set": "royal-bedroom", "use": "王宮夜寢（送詛咒紅舞鞋）" },
+    { "set": "palace-terrace-night", "use": "月光露台（臉盲王子認錯雙生阿哥）" },
+    { "set": "throne-hall", "use": "王宮大殿（調包反殺、太后跳到停唔到）" }
+  ],
+  "outline": [
+    { "scene": 1, "what": "太后暗送詛咒紅舞鞋想令庶女舞會出醜" },
+    { "scene": 2, "what": "雙生兄妹設局調包，臉盲王子露台錯認阿哥表白" },
+    { "scene": 3, "what": "大殿舞會太后親著調包紅鞋，魔咒發作狂跳反噬" }
+  ],
+  "cover": {
+    "film": "red-shoes-short",
+    "t": 38
+  }
+}
