@@ -1,0 +1,26 @@
+{
+  "id": "rapunzel-tower-short",
+  "title": "長髮高塔反殺！巫婆錯認假駙馬",
+  "author": "暗黑格林童話《長髮姑娘》 × 莎士比亞《第十二夜》改編",
+  "year": 2026,
+  "logline": "55秒睇爆暗黑《長髮高塔》×《第十二夜》：毒巫婆囚禁長髮女廿年當人肉電梯，點知佢直接剪髮女扮男裝反設局，用一封假信呃到巫婆親爬假辮跌落荊棘陷阱！",
+  "cast": [
+    { "actor": "princess-g", "role": "長髮少女" },
+    { "actor": "robber-girl-g", "role": "女扮男裝侍從「阿倫」" },
+    { "actor": "snow-queen-g", "role": "毒巫婆「葛索」" },
+    { "actor": "prince-g", "role": "臉盲王子" }
+  ],
+  "places": [
+    { "set": "robber-camp", "use": "黑森林孤塔（囚禁逃亡與荊棘反殺）" },
+    { "set": "palace-terrace-night", "use": "月光露台（巫婆認錯假密使落搭）" }
+  ],
+  "outline": [
+    { "scene": 1, "what": "毒巫婆逼長髮女放髮，少女拒絕等王子救直接剪髮逃走" },
+    { "scene": 2, "what": "月光露台，巫婆認唔出易容男裝「阿倫」中咗假信計" },
+    { "scene": 3, "what": "孤塔反殺，巫婆狂爬假金髮斷繩墜入荊棘陣自食其果" }
+  ],
+  "cover": {
+    "film": "rapunzel-tower-short",
+    "t": 38
+  }
+}

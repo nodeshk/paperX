@@ -11,3 +11,5 @@ refs/whale-v1/
 youtube_token.json
 client_secret*.json
 trend-research/
+__pycache__/
+*.pyc
