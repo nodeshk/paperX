@@ -1,0 +1,27 @@
+{
+  "id": "straw-gold-short",
+  "title": "女伯爵易容簽死契，妖官自爆真名！",
+  "author": "暗黑格林童話《侏儒妖》 × 莎士比亞《第十二夜》改編",
+  "year": 2026,
+  "logline": "50秒睇爆《侏儒妖》×《第十二夜》暗黑反殺：貪婪妖官逼少女三日猜真名否則收靈魂，點知親姐女扮男裝用假情書騙佢親簽真名死契，當堂反噬跌入自家熔金火海！",
+  "cast": [
+    { "actor": "paper-dancer-g", "role": "紡織少女「阿瑤」" },
+    { "actor": "robber-girl-g", "role": "易容女伯爵「阿嵐」" },
+    { "actor": "swindler-g", "role": "貪婪妖官「蘭普爾」" },
+    { "actor": "emperor-g", "role": "公堂主審國王" }
+  ],
+  "places": [
+    { "set": "weaving-room", "use": "黑夜紡織房（三日奪魂死契）" },
+    { "set": "throne-hall", "use": "王宮公堂（易容揭曉＋死契曝光真名）" },
+    { "set": "bonfire-night", "use": "熔金自焚夜（契約反噬火海）" }
+  ],
+  "outline": [
+    { "scene": 1, "what": "妖官逼簽三日猜名死契，少女拒絕等人救搵親姐設局" },
+    { "scene": 2, "what": "公堂當眾揭穿假富豪真身，讀出妖官親筆真名「蘭普爾」" },
+    { "scene": 3, "what": "契約反噬熔金火海吞噬妖官，導流觀看完整版" }
+  ],
+  "cover": {
+    "film": "straw-gold-short",
+    "t": 39
+  }
+}
