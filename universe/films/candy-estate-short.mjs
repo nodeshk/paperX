@@ -1,0 +1,80 @@
+// 《糖果屋遺囑陷阱！女扮男裝反鎖巫婆入火爐》9:16 精華版 (50.8秒)
+// 暗黑格林童話《糖果屋 (Hansel & Gretel)》 × 莎士比亞《第十二夜 (Twelfth Night)》
+export const film = {
+  id: 'candy-estate-short',
+  title: '糖果屋遺囑陷阱！女扮男裝反鎖巫婆入火爐',
+  voices: {
+    narrator: 'narrator',
+    sister: 'female_young',
+    brother: 'male_young',
+    butler: 'male_old_villain',
+    witch: 'female_old_villain',
+  },
+  scenes: [
+    {
+      place: 'throne-hall',
+      duration: 14.8,
+      grade: { color: '#261426', alpha: 0.28 },
+      title: { text: '糖果屋遺產死局', sub: '暗黑童話 × 第十二夜', at: [0.2, 2.7] },
+      camera: [[0, [1880, 1580], 0.80], [14.8, [1880, 1590], 0.84]],
+      cast: {
+        sister: { actor: 'gerda-g', at: [1580, 1900], mood: { eyes: 'half', mouth: 'o' } },
+        witch: { actor: 'old-queen-g', at: [1920, 1900], mood: { eyes: 'half', mouth: 'o' } },
+        butler: { actor: 'swindler-g', at: [2220, 1900], mood: { eyes: 'half', mouth: 'o' } },
+      },
+      beats: [
+        { t: 0.3, caption: '糖果屋派巨額遺產？食落肚嘅先係真遺產！', en: 'A candy manor giving away gold? The real legacy is what goes into the pot!', for: 5.9 },
+        { t: 6.5, who: 'witch', say: '金庫只留畀一個人，輸家永遠消失！', en: 'Only one twin inherits—the loser vanishes forever!', for: 3.4 },
+        { t: 6.6, who: 'witch', do: 'mood', eyes: 'half', mouth: 'o', for: 3.4 },
+        { t: 6.7, who: 'witch', do: 'act', name: 'point', for: 1.8 },
+        { t: 10.3, who: 'sister', say: '扮男管家偷改遺囑，邊個入爐仲未知！', en: 'Disguised as a steward with a forged will—let us see who burns!', for: 3.4 },
+        { t: 10.5, who: 'sister', do: 'act', name: 'shake', for: 1.8 },
+      ],
+    },
+    {
+      place: 'grandma-kitchen',
+      duration: 19.2,
+      items: { goose: { hidden: true } },
+      grade: { color: '#241218', alpha: 0.30 },
+      camera: [[0, [1760, 1540], 0.80], [19.2, [1760, 1550], 0.84]],
+      cast: {
+        sister: { actor: 'gerda-g', at: [1440, 1810], scale: 0.56, mood: { eyes: 'half', mouth: 'o' } },
+        witch: { actor: 'old-queen-g', at: [1760, 1810], scale: 0.56, mood: { eyes: 'half', mouth: 'o' } },
+        butler: { actor: 'swindler-g', at: [2080, 1810], scale: 0.56, mood: { eyes: 'half', mouth: 'o' } },
+      },
+      beats: [
+        { t: 0.3, caption: '失蹤繼承人全部被煉成巫婆續命蜜糖！', en: 'Every missing heir was distilled into the witch’s youth-extending honey!', for: 5.2 },
+        { t: 5.9, who: 'butler', say: '今次飲夠蜜糖酒，夫人又續命十年啦。', en: 'One more batch of honey brew buys you ten extra years, My Lady.', for: 4.0 },
+        { t: 6.0, who: 'butler', do: 'mood', eyes: 'half', mouth: 'o', for: 4.0 },
+        { t: 10.2, do: 'flash', for: 0.4, color: '#ffd054' },
+        { t: 10.2, do: 'shake', for: 0.6, amp: 14 },
+        { t: 10.3, who: 'sister', say: '可惜我同阿哥一早調包咗你哋嗰兩杯！', en: 'Too bad my twin and I already swapped both of your cups!', for: 3.3 },
+        { t: 10.4, who: 'sister', do: 'act', name: 'point', for: 1.8 },
+        { t: 14.0, who: 'witch', say: '乜話？！我飲嗰杯先係綁魂蜜？！', en: 'What?! The cup I drank was the binding nectar?!', for: 4.3 },
+        { t: 14.1, who: 'witch', do: 'mood', eyes: 'half', mouth: 'o', for: 4.3 },
+      ],
+    },
+    {
+      place: 'fireplace',
+      duration: 16.8,
+      grade: { color: '#281014', alpha: 0.26 },
+      camera: [[0, [1900, 1620], 0.74], [16.8, [1900, 1630], 0.78]],
+      cast: {
+        witch: { actor: 'old-queen-g', at: [1730, 1280], layer: 'inFire', scale: 0.56, mood: { eyes: 'half', mouth: 'frown' } },
+        butler: { actor: 'swindler-g', at: [2070, 1280], layer: 'inFire', scale: 0.56, mood: { eyes: 'half', mouth: 'frown' } },
+        sister: { actor: 'gerda-g', at: [1520, 2140], mood: { eyes: 'half', mouth: 'smile' } },
+        brother: { actor: 'kai-g', at: [2280, 2140], mood: { eyes: 'half', mouth: 'smile' } },
+      },
+      beats: [
+        { t: 0.3, do: 'flash', for: 0.45, color: '#ff6b2b' },
+        { t: 0.3, do: 'shake', for: 0.7, amp: 16 },
+        { t: 0.4, do: 'sparkle', at: 'witch', for: 6.5, steady: true, count: 22, size: 1.35, halo: 180, color: '#ff6b2b' },
+        { t: 0.4, who: 'witch', say: '救命呀！我起嘅蜜糖爐鎖死我自己呀！', en: 'Help! My own candy furnace locked me inside!', for: 4.6 },
+        { t: 0.5, who: 'witch', do: 'mood', eyes: 'half', mouth: 'frown', for: 4.6 },
+        { t: 0.6, who: 'witch', do: 'act', name: 'shiver', for: 4.6 },
+        { t: 5.3, who: 'sister', say: '貪心嘅人永遠做自己爐入面嘅甜品！', en: 'The greedy always end up as dessert in their own oven!', for: 3.1 },
+        { t: 8.8, caption: '靠假遺囑反鎖巫婆？撳相關影片睇完整版！', en: 'How did the twins trap the witch? Tap the related video for the full story!', for: 6.9 },
+      ],
+    },
+  ],
+};
