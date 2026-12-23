@@ -8,12 +8,29 @@ from datetime import datetime, timezone
 import json
 import os
 import sys
+import urllib.request
 from typing import Any
 
-from google.auth.transport.requests import Request
-from google.oauth2.credentials import Credentials
-from googleapiclient.discovery import build
-from googleapiclient.errors import HttpError
+try:
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    import google_auth_httplib2
+    from googleapiclient.discovery import build, build_from_document
+    from googleapiclient.errors import HttpError
+    import httplib2
+except ImportError:
+    for p in (
+        "/mnt/disks/gcloud/opt/google-cloud-sdk/lib/third_party",
+        "/mnt/disks/gcloud/opt/google-cloud-sdk/platform/bq/third_party",
+    ):
+        if p not in sys.path and os.path.isdir(p):
+            sys.path.insert(0, p)
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    import google_auth_httplib2
+    from googleapiclient.discovery import build, build_from_document
+    from googleapiclient.errors import HttpError
+    import httplib2
 
 
 def now_iso() -> str:
@@ -27,7 +44,11 @@ def load_credentials(token_path: str) -> Credentials:
     creds = Credentials.from_authorized_user_file(token_path)
     if not creds.valid:
         if creds.expired and creds.refresh_token:
-            creds.refresh(Request())
+            try:
+                creds.refresh(Request())
+            except Exception:
+                creds._token_uri = "https://www.googleapis.com/oauth2/v4/token"
+                creds.refresh(Request())
             with open(token_path, "w", encoding="utf-8") as f:
                 f.write(creds.to_json())
             os.chmod(token_path, 0o600)
@@ -35,6 +56,21 @@ def load_credentials(token_path: str) -> Credentials:
             print("ERROR: YouTube credentials invalid and cannot refresh.", file=sys.stderr)
             sys.exit(1)
     return creds
+
+
+def build_youtube(creds: Credentials):
+    try:
+        return build("youtube", "v3", credentials=creds)
+    except Exception:
+        req = urllib.request.urlopen("https://www.googleapis.com/discovery/v1/apis/youtube/v3/rest")
+        doc = json.loads(req.read().decode("utf-8"))
+        doc["rootUrl"] = "https://www.googleapis.com/"
+        doc["servicePath"] = ""
+        doc["baseUrl"] = "https://www.googleapis.com/"
+        ca_certs = "/etc/ssl/certs/ca-certificates.crt" if os.path.exists("/etc/ssl/certs/ca-certificates.crt") else None
+        http = httplib2.Http(ca_certs=ca_certs) if ca_certs else httplib2.Http()
+        authed_http = google_auth_httplib2.AuthorizedHttp(creds, http=http)
+        return build_from_document(doc, http=authed_http)
 
 
 def load_queries(query_plan_path: str | None, cli_queries: list[str]) -> tuple[list[dict[str, str]], str]:
@@ -135,7 +171,7 @@ def main() -> None:
     queries, plan_mode = load_queries(args.query_plan, args.query)
     mode = args.mode or plan_mode
     creds = load_credentials(args.token)
-    youtube = build("youtube", "v3", credentials=creds)
+    youtube = build_youtube(creds)
 
     captured_at = now_iso()
     query_runs: list[dict[str, Any]] = []
