@@ -6,10 +6,22 @@ import json
 import os
 import sys
 
-from google.auth.transport.requests import Request
-from google.oauth2.credentials import Credentials
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
+try:
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
+except ImportError:
+    for p in (
+        "/mnt/disks/gcloud/opt/google-cloud-sdk/lib/third_party",
+        "/mnt/disks/gcloud/opt/google-cloud-sdk/platform/bq/third_party",
+    ):
+        if p not in sys.path and os.path.isdir(p):
+            sys.path.insert(0, p)
+    from google.auth.transport.requests import Request
+    from google.oauth2.credentials import Credentials
+    from googleapiclient.discovery import build
+    from googleapiclient.http import MediaFileUpload
 
 EXPECTED_CHANNEL_ID = "UCnW_plgD5sX_QHu4f4uhlCw"
 

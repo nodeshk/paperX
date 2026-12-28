@@ -1,0 +1,88 @@
+// 《男扮女裝嫁返入屋！喜宴一首琴歌嚇瘋繼母》9:16 精華版 (50.8秒)
+// 暗黑格林童話《杜松樹 (The Juniper Tree, KHM 47)》 × 莎士比亞《第十二夜 (Twelfth Night)》
+export const film = {
+  id: 'juniper-tree-short',
+  title: '男扮女裝嫁返入屋！喜宴一首琴歌嚇瘋繼母',
+  voices: {
+    narrator: 'narrator',
+    bride: 'female_young',
+    stepmother: 'female_old_villain',
+    brother: 'male_young',
+    captain: 'male_old_villain',
+  },
+  scenes: [
+    {
+      place: 'throne-hall',
+      duration: 15.8,
+      grade: { color: '#220e1e', alpha: 0.30 },
+      title: { text: '杜松血樹', sub: '暗黑童話 × 第十二夜', at: [0.2, 2.4] },
+      camera: [[0, [1920, 1560], 0.80], [15.8, [1920, 1570], 0.84]],
+      cast: {
+        bride: { actor: 'gerda-g', at: [1580, 1900], mood: { eyes: 'half', mouth: 'o' } },
+        stepmother: { actor: 'old-queen-g', at: [1920, 1900], mood: { eyes: 'half', mouth: 'frown' } },
+        brother: { actor: 'prince-g', at: [2260, 1900], mood: { eyes: 'half', mouth: 'o' } },
+      },
+      beats: [
+        { t: 0.3, caption: '繼母迎娶啞巴新娘，竟係被佢害死嘅長子！', en: 'The mute bride the stepmother welcomed is actually the murdered firstborn son!', for: 4.95 },
+        { t: 5.75, who: 'stepmother', say: '啞巴新娘帶滿黃金，又唔會多嘴！', en: 'A mute bride brings piles of gold and keeps her mouth shut!', for: 3.45 },
+        { t: 5.85, who: 'stepmother', do: 'mood', eyes: 'half', mouth: 'frown', for: 3.45 },
+        { t: 5.95, who: 'stepmother', do: 'act', name: 'point', for: 1.8 },
+        { t: 9.75, who: 'bride', say: '十年杜松樹下債，今晚喜宴連本討回！', en: 'Ten years beneath the juniper tree—tonight I collect in full!', for: 3.65 },
+        { t: 9.85, who: 'bride', do: 'mood', eyes: 'half', mouth: 'o', for: 3.65 },
+        { t: 9.95, who: 'bride', do: 'act', name: 'shake', for: 1.8 },
+      ],
+    },
+    {
+      place: 'fireplace',
+      duration: 17.0,
+      grade: { color: '#241018', alpha: 0.36 },
+      camera: [[0, [1920, 1740], 0.80], [17.0, [1920, 1750], 0.84]],
+      cast: {
+        bride: { actor: 'gerda-g', at: [1560, 2140], mood: { eyes: 'half', mouth: 'o' } },
+        stepmother: { actor: 'old-queen-g', at: [1920, 2140], mood: { eyes: 'half', mouth: 'frown' } },
+        captain: { actor: 'tin-soldier-g', at: [2260, 2140], mood: { eyes: 'half', mouth: 'o' } },
+      },
+      beats: [
+        { t: 0.3, do: 'sparkle', at: 'bride', for: 4.0, steady: true, halo: 150, color: '#ff3b3b' },
+        { t: 0.3, who: 'bride', say: '阿媽合箱蓋，杜松埋我骨，金箱討血債！', en: 'Mother shut the lid, juniper hid my bones—claim the debt!', for: 3.75 },
+        { t: 0.4, who: 'bride', do: 'mood', eyes: 'half', mouth: 'o', for: 3.75 },
+        { t: 0.5, who: 'bride', do: 'act', name: 'cast', for: 2.0 },
+        { t: 4.85, who: 'stepmother', say: '快開金箱，入面淨係得黃金邊有白骨！', en: 'Open the chest—only gold inside, never bones!', for: 3.75 },
+        { t: 4.95, who: 'stepmother', do: 'mood', eyes: 'half', mouth: 'frown', for: 3.75 },
+        { t: 5.05, who: 'stepmother', do: 'act', name: 'shiver', for: 2.0 },
+        { t: 9.7, do: 'flash', for: 0.45, color: '#ff4d4d' },
+        { t: 9.7, do: 'shake', for: 0.7, amp: 15 },
+        { t: 9.9, caption: '開箱滾出長子骸骨，繼母當場瘋狂認罪！', en: 'Bones tumbled out—the stepmother snapped and confessed everything!', for: 4.85 },
+      ],
+    },
+    {
+      place: 'palace-terrace-night',
+      duration: 18.0,
+      items: {
+        guestCushion: { hidden: true },
+        tinyBed: { hidden: true },
+        tinyPea: { hidden: true },
+        fwGold: { hidden: true },
+        fwMint: { hidden: true },
+        fwFinal: { hidden: true },
+      },
+      grade: { color: '#0e1426', alpha: 0.38 },
+      camera: [[0, [1880, 1360], 0.78], [18.0, [1880, 1370], 0.82]],
+      cast: {
+        bride: { actor: 'gerda-g', at: [1520, 1820], mood: { eyes: 'half', mouth: 'o' } },
+        brother: { actor: 'prince-g', at: [1880, 1820], mood: { eyes: 'half', mouth: 'o' } },
+        stepmother: { actor: 'old-queen-g', at: [2240, 1820], mood: { eyes: 'half', mouth: 'frown' } },
+      },
+      beats: [
+        { t: 0.3, caption: '繼母被鎖走，點知長子對細佬低語一句！', en: 'She was chained away—then the brother whispered one chilling line!', for: 4.7 },
+        { t: 5.5, who: 'bride', say: '十年前壓住鐵扣嘅，仲有第二雙細手！', en: 'Ten years ago, a second small pair of hands held that latch!', for: 3.5 },
+        { t: 5.6, who: 'bride', do: 'mood', eyes: 'half', mouth: 'o', for: 3.5 },
+        { t: 8.6, do: 'flash', for: 0.4, color: '#ff4d4d' },
+        { t: 8.6, do: 'shake', for: 0.6, amp: 15 },
+        { t: 8.7, who: 'brother', do: 'mood', eyes: 'open', mouth: 'o', for: 3.5 },
+        { t: 8.8, who: 'brother', do: 'act', name: 'surprise', for: 2.2 },
+        { t: 11.2, caption: '阿朗係無辜定幫兇？撳下方睇完整大結局！', en: 'Innocent or accomplice? Tap below for the full ending!', for: 5.2 },
+      ],
+    },
+  ],
+};
